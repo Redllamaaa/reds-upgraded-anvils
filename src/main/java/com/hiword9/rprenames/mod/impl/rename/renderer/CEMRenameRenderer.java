@@ -91,7 +91,8 @@ public class CEMRenameRenderer extends SimpleRenameRenderer<CEMRename> implement
                         renderArea.getHeight() - 2
                 ),
                 14 / (Math.max(entity.getBbHeight(), entity.getBbWidth())),
-                entity
+                entity,
+                false
         );
     }
 
@@ -130,6 +131,11 @@ public class CEMRenameRenderer extends SimpleRenameRenderer<CEMRename> implement
 
         public Builder(CEMRename rename, RenderArea renderArea) {
             super(rename, renderArea);
+        }
+
+        @Override
+        public void setRPRWidget(RPRWidget rprWidget) {
+            this.rprWidget = rprWidget;
         }
 
         @Override

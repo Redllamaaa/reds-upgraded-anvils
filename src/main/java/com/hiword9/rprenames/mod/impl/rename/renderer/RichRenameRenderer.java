@@ -71,6 +71,7 @@ public class RichRenameRenderer<R extends Rename>
                 (int) (width + playerSize * player().getBbWidth() - 1),
                 (int) (height + playerSize * player().getBbHeight() - 1),
                 playerSize,
+                false,
                 false
         );
     }
@@ -206,6 +207,11 @@ public class RichRenameRenderer<R extends Rename>
 
         public Builder(R rename, RenderArea renderArea) {
             super(rename, renderArea);
+        }
+
+        @Override
+        public void setRPRWidget(RPRWidget rprWidget) {
+            this.rprWidget = rprWidget;
         }
 
         @Override

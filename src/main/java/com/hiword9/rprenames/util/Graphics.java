@@ -130,12 +130,6 @@ public class Graphics {
 
     public static void extractTooltip(
             GuiGraphicsExtractor graphics, Font font,
-            List<ClientTooltipComponent> components,
-            int x, int y,
-            ClientTooltipPositioner positioner
-    ) {
-    public static void extractTooltip(
-            GuiGraphicsExtractor graphics, Font font,
             ClientTooltipComponent component,
             int x, int y,
             ClientTooltipPositioner positioner

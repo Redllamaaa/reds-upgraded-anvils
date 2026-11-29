@@ -37,6 +37,7 @@ public class RenamesSearchEngine {
                 case "STACKSIZE", "STACK", "SIZE" -> handleStackSize(list, matchTag, resultList);
                 case "DAMAGE" -> handleDamage(list, matchTag, resultList);
                 case "ENCH", "ENCHANT", "ENCHANTMENT" -> handleEnchantment(list, matchTag, resultList);
+            }
 
             if (match.substring(1).contains(" ") && !upMatchTag.contains("REGEX:") && !upMatchTag.contains("IREGEX:")) {
                 resultList = search(resultList, match.substring(match.indexOf(" ") + 1));

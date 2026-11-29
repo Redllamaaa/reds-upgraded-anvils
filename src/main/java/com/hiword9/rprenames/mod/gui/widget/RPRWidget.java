@@ -6,6 +6,7 @@ import com.hiword9.rprenames.util.Graphics;
 import com.hiword9.rprenames.api.core.renames_manager.RenamesProvider;
 import com.hiword9.rprenames.mod.util.RenamesSearchEngine;
 import com.hiword9.rprenames.mod.util.VisibilityHelper;
+import fuzs.easyanvils.common.util.FormattedStringUtil;
 import com.hiword9.rprenames.api.core.rename.Rename;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -256,7 +257,7 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
             ghostCraftLoader.loadGhostCraft(ghostCraft, getActiveItemStack());
         }
 
-        setNameText(name.getString());
+        setNameText(FormattedStringUtil.getAsString(name));
     }
 
 // External Event Triggers
@@ -573,7 +574,8 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
 
         for (RenameButton button : buttons)
             button.selected = button.rename.getItems().contains(craftItem)
-                            && button.rename.getNames().stream().anyMatch(name -> name.getString().equals(nameText));
+                            && button.rename.getNames().stream()
+                                    .anyMatch(name -> FormattedStringUtil.getAsString(name).equals(nameText));
     }
 
     protected void refreshPageWidgets() {
@@ -648,8 +650,8 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
 
     public enum Tab {
         SEARCH(0, true),
-        INVENTORY(1, false),
-        GLOBAL(2, false);
+        INVENTORY(2, false),
+        GLOBAL(4, false);
 
         public final int displayIndex;
         public final boolean forCraftItemOnly;

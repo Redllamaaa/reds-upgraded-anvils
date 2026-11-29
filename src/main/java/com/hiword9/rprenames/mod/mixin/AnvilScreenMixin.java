@@ -8,6 +8,7 @@ import com.hiword9.rprenames.mod.gui.widget.Offsetable;
 import com.hiword9.rprenames.mod.gui.widget.OffsetableWidget;
 import com.hiword9.rprenames.mod.gui.widget.RPRWidget;
 import com.hiword9.rprenames.mod.gui.widget.external.OpenerButton;
+import fuzs.easyanvils.common.client.gui.components.FormattingGuideWidget;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -112,6 +113,12 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
     public void rprenames$updatedName() {
         if (shouldNotModify() || !init) return;
         rprWidget.updatedName();
+    }
+
+    @Override
+    public void rprenames$updatedItem(int slotId, ItemStack stack) {
+        if (shouldNotModify() || !init) return;
+        rprWidget.updatedItem(slotId, stack);
     }
 
     @WrapOperation(
@@ -294,6 +301,9 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
     private void offsetWidgets(int x, int y) {
         for (var w : widgets) if (w instanceof Offsetable offsetable) {
             offsetable.offset(x, y);
+        }
+        for (var w : renderables) if (w instanceof FormattingGuideWidget guide) {
+            guide.setPosition(guide.getX() + x, guide.getY() + y);
         }
     }
 

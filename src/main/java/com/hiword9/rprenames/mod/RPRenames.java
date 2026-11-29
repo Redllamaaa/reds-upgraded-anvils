@@ -17,6 +17,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
 public class RPRenames {
@@ -42,7 +43,6 @@ public class RPRenames {
     }
 
     public static void onInit() {
-        LOGGER.info("RPRenames author like coca-cola zero, but don't tell anyone");
 
         BuiltinRenameProperties.bootstrap();
 

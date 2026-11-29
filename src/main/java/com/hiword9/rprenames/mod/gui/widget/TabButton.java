@@ -9,8 +9,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import java.util.Arrays;
-import java.util.List;
 
 import static com.hiword9.rprenames.util.Util.*;
 
@@ -35,7 +33,11 @@ public class TabButton extends AbstractWidget implements OffsetableWidget {
         rprWidget = instance;
 
         this.tab = tab;
-        index = Arrays.stream(RPRWidget.Tab.values()).toList().indexOf(tab);
+        index = switch (tab) {
+            case SEARCH -> 0;
+            case INVENTORY -> 2;
+            case GLOBAL -> 3;
+        };
     }
 
     @Override
