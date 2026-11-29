@@ -1,3 +1,68 @@
 plugins {
-    id("fuzs.multiloader.multiloader-convention-plugins-root")
+    id("net.fabricmc.fabric-loom") version "1.16.3"
+}
+
+version = providers.gradleProperty("mod.version").get()
+group = providers.gradleProperty("mod.group").get()
+base.archivesName = providers.gradleProperty("mod.id").get()
+
+repositories {
+    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
+    maven("https://api.modrinth.com/maven")
+    maven("https://maven.terraformersmc.com/releases/")
+    maven("https://maven.miros.love/")
+}
+
+val minecraftVersion = providers.gradleProperty("minecraft_version").get()
+
+dependencies {
+    minecraft("com.mojang:minecraft:$minecraftVersion")
+
+    implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+    implementation("fuzs.puzzleslib:puzzleslib-fabric:${providers.gradleProperty("puzzleslib_version").get()}")
+    compileOnly("maven.modrinth:yacl:${providers.gradleProperty("yacl_version").get()}")
+    compileOnly("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
+    compileOnly("com.hiword9:mim:${providers.gradleProperty("mim_version").get()}")
+}
+
+loom {
+    accessWidenerPath.set(file("src/main/resources/easyanvils.classtweaker"))
+
+    runs {
+        configureEach {
+            ideConfigGenerated(true)
+        }
+
+        named("client") {
+            client()
+        }
+
+        named("server") {
+            server()
+        }
+    }
+
+    mods {
+        create("easyanvils") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    withSourcesJar()
+}
+
+sourceSets.main {
+    resources.srcDir("src/generated/resources")
+}
+
+tasks.processResources {
+    inputs.property("version", project.version)
+    inputs.property("minecraft_version", minecraftVersion)
+    filesMatching("fabric.mod.json") {
+        expand("version" to project.version, "minecraft_version" to minecraftVersion)
+    }
 }

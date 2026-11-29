@@ -30,25 +30,8 @@
             "name": "puzzleslib",
             "type": "required",
             "platforms": [
-                "fabric",
-                "neoforge"
+                "fabric"
             ]
-        }
-    ],
-    "links": [
-        {
-            "name": "curseforge",
-            "slug": "easy-anvils",
-            "id": "682567"
-        },
-        {
-            "name": "github",
-            "slug": "easy-anvils"
-        },
-        {
-            "name": "modrinth",
-            "slug": "easy-anvils",
-            "id": "OZBR5JT5"
         }
     ],
     "environments": {
@@ -56,7 +39,6 @@
         "server": "required"
     },
     "platforms": [
-        "fabric",
-        "neoforge"
+        "fabric"
     ]
 }

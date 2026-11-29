@@ -1,0 +1,211 @@
+package com.hiword9.rprenames.util;
+
+import com.hiword9.rprenames.mod.RPRenames;
+import com.hiword9.rprenames.mod.gui.RPRInteractableScreen;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.squid.Squid;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.hiword9.rprenames.util.Util.*;
+
+public class Graphics {
+    static public final int DEFAULT_PREVIEW_WIDTH = 42;
+    static public final int DEFAULT_PREVIEW_HEIGHT = 42;
+    static public final int DEFAULT_PREVIEW_SIZE_ENTITY = 32;
+    static public final int DEFAULT_PREVIEW_SIZE_ITEM = 16;
+
+    static public final int SLOT_SIZE = 18;
+    static public final int STACK_IN_SLOT_SIZE = 16;
+
+    public static final int HIGHLIGHT_COLOR_WRONG = 822018048;
+    public static final int HIGHLIGHT_COLOR_SECOND = 822018303;
+
+    static public final int DEFAULT_TEXT_COLOR = 0xFFFFFFFF;
+
+    public static void extractText(GuiGraphicsExtractor graphics, Component text, int x, int y, boolean shadow, boolean centered) {
+        extractText(graphics, text, DEFAULT_TEXT_COLOR, x, y, shadow, centered);
+    }
+
+    public static void extractText(GuiGraphicsExtractor graphics, Component text, int color, int x, int y, boolean shadow, boolean centered) {
+        var font = font();
+        int xOffset = centered ? font.width(text) / 2 : 0;
+        graphics.text(font, text, x - xOffset, y, color, shadow);
+    }
+
+    public static void extractGuiTexture(
+            GuiGraphicsExtractor graphics,
+            Identifier texture,
+            int x, int y, float u, float v,
+            int width, int height,
+            int textureWidth, int textureHeight
+    ) {
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                texture,
+                x, y, u, v,
+                width, height,
+                textureWidth, textureHeight
+        );
+    }
+
+    public static void extractItemStack(GuiGraphicsExtractor graphics, ItemStack itemStack, int x, int y) {
+        extractItemStack(graphics, itemStack, x, y, STACK_IN_SLOT_SIZE);
+    }
+
+    public static void extractItemStack(GuiGraphicsExtractor graphics, ItemStack itemStack, int x, int y, int size) {
+        float scale = size != STACK_IN_SLOT_SIZE ? ((float) size / STACK_IN_SLOT_SIZE) : 1f;
+        var matrices = graphics.pose();
+        matrices.pushMatrix();
+        matrices.translate(x, y);
+        matrices.scale(scale, scale);
+        graphics.fakeItem(itemStack, 0, 0);
+        matrices.popMatrix();
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <S extends EntityRenderState, T extends Entity> void extractEntityInBox(GuiGraphicsExtractor graphics, ScreenRectangle rect, double size, T entity, boolean spin) {
+        if (entity instanceof Squid) size /= 1.5;
+        else if (entity instanceof ItemEntity) size *= 2;
+
+        if (entity instanceof LivingEntity l && l.isBaby()) size /= 1.7;
+
+        var quaternion = (new Quaternionf()).rotateZ(3.1415927F);
+        var quaternion2 = (new Quaternionf()).rotateX(-10.f * 0.017453292F);
+        quaternion.mul(quaternion2);
+
+        var camera = client().getCameraEntity();
+        if (camera != null) {
+            entity.setPosRaw(camera.getX(), camera.getY(), camera.getZ());
+        }
+
+        if (!(entity instanceof Player)) {
+            assert player() != null;
+            entity.tickCount = player().tickCount;
+        }
+        setupAngles(entity, spin);
+
+        var vector3f = new Vector3f(0.0F, entity.getBbHeight() / 2.0F, 0.0F);
+
+        var entityRenderDispatcher = client().getEntityRenderDispatcher();
+        var entityRenderer = (EntityRenderer<? super T, S>) entityRenderDispatcher.getRenderer(entity);
+        var entityRenderState = entityRenderer.createRenderState();
+        entityRenderer.extractRenderState(entity, entityRenderState, 1.0F);
+
+        graphics.entity(
+                entityRenderState,
+                (float) size, vector3f, quaternion, quaternion2,
+                rect.left(), rect.top(), rect.right(), rect.bottom()
+        );
+    }
+
+    private static void setupAngles(Entity entity, boolean spin) {
+        float yaw = spin ? (float) (((System.currentTimeMillis() / 10)) % 360) : 225.0F;
+        entity.setYRot(yaw);
+        entity.setYHeadRot(yaw);
+        entity.setXRot(0.f);
+        if (entity instanceof LivingEntity living) living.yBodyRot = yaw;
+    }
+
+    public static void extractTooltip(
+            GuiGraphicsExtractor graphics, Font font,
+            List<ClientTooltipComponent> components,
+            int x, int y,
+            ClientTooltipPositioner positioner
+    ) {
+    public static void extractTooltip(
+            GuiGraphicsExtractor graphics, Font font,
+            ClientTooltipComponent component,
+            int x, int y,
+            ClientTooltipPositioner positioner
+    ) {
+        extractTooltip(graphics, font, List.of(component), x, y, positioner);
+    }
+
+    public static void extractTooltipWithFixedBorders(
+            GuiGraphicsExtractor graphics, Font font,
+            ClientTooltipComponent component,
+            int x, int y,
+            ClientTooltipPositioner positioner
+    ) {
+        extractTooltip(
+                graphics, font,
+                List.of(component,
+                        new ClientTooltipComponent() { //dump tooltip component to increase list size
+                            public int getHeight(Font font) {return 0;}
+                            public int getWidth(Font font) {return 0;}
+                        }
+                ),
+                x, y, positioner
+        );
+    }
+
+    public static void extractTooltip(
+            GuiGraphicsExtractor graphics, Font font,
+            List<ClientTooltipComponent> components,
+            int x, int y,
+            ClientTooltipPositioner positioner
+    ) {
+        graphics.tooltip(font, components, x, y, positioner, null, true);
+    }
+
+    public static <H extends AbstractContainerMenu, S extends AbstractContainerScreen<H> & RPRInteractableScreen> void extractAvailableSlotsHighlighting(
+            List<Item> items, GuiGraphicsExtractor graphics, S screen, int color
+    ) {
+        var allSlots = screen.getMenu().slots;
+
+        var slotsToHighlight = new ArrayList<Slot>();
+        slotsToHighlight.add(allSlots.getFirst());
+        slotsToHighlight.addAll(
+                allSlots.subList(screen.getCraftSlotsAmount(), allSlots.size())
+        );
+
+        extractSlotsHighlighting(items, slotsToHighlight, graphics, screen.leftPos, screen.topPos, color);
+    }
+
+    public static void extractSlotsHighlighting(
+            List<Item> items, List<Slot> slots,
+            GuiGraphicsExtractor graphics,
+            int xOffset, int yOffset,
+            int color
+    ) {
+        for (Slot slot : slots)
+            if (items.contains(slot.getItem().getItem()))
+                extractSlotHighlighting(graphics, xOffset, yOffset, slot, color);
+    }
+
+    public static void extractSlotHighlighting(GuiGraphicsExtractor graphics, int xOffset, int yOffset, Slot slot, int color) {
+        int x = xOffset + slot.x - 1;
+        int y = yOffset + slot.y - 1;
+        graphics.fillGradient(x, y, x + SLOT_SIZE, y + SLOT_SIZE, color, color);
+    }
+
+    public static ClientTooltipComponent tooltipOf(String string) {
+        return tooltipOf(Component.nullToEmpty(string));
+    }
+
+    public static ClientTooltipComponent tooltipOf(Component mutableText) {
+        return ClientTooltipComponent.create(mutableText.getVisualOrderText());
+    }
+}

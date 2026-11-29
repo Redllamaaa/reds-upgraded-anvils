@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "easyanvils",
+  "version": "${version}",
+  "name": "Easy Anvils",
+  "description": "Overhauled anvils with stored items, fairer costs, and no more frustrating repair penalties.",
+  "authors": ["Fuzs"],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/easy-anvils",
+    "sources": "https://github.com/Fuzss/easy-anvils",
+    "issues": "https://github.com/Fuzss/easy-anvils/issues"
+  },
+  "license": "MPL-2.0",
+  "icon": "pack.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fuzs.easyanvils.fabric.EasyAnvilsFabric"],
+    "client": ["fuzs.easyanvils.fabric.client.EasyAnvilsFabricClient"],
+    "modmenu": ["com.hiword9.rprenames.loader.fabric.config.ModMenuIntegration"]
+  },
+  "mixins": ["easyanvils.mixins.json", "rprenames.mixins.json"],
+  "accessWidener": "easyanvils.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~${minecraft_version}",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*",
+    "puzzleslib": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "yet_another_config_lib_v3": "*",
+    "mim": "*"
+  }
+}
