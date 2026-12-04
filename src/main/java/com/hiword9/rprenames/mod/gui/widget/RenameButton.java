@@ -5,8 +5,8 @@ import com.hiword9.rprenames.mod.gui.RPRInteractableScreen;
 import com.hiword9.rprenames.util.Graphics;
 import com.hiword9.rprenames.api.core.rename.renderer.RenameRenderer;
 import com.hiword9.rprenames.mod.impl.rename.renderer.builder.AcceptsRPRWidget;
+import com.hiword9.rprenames.mod.impl.rename.renderer.RichRenameRenderer;
 import com.hiword9.rprenames.api.core.rename.Rename;
-import com.hiword9.rprenames.api.ext.rename.renderer.NameSelectable;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -117,7 +117,7 @@ public class RenameButton extends AbstractWidget implements OffsetableWidget {
     }
 
     protected Component getSelectedName() {
-        return renameRenderer instanceof NameSelectable selectable
+        return renameRenderer instanceof RichRenameRenderer<?> selectable
                 ? selectable.getSelectedName()
                 : rename.getName();
     }

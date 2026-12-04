@@ -3,7 +3,7 @@ package com.hiword9.rprenames.mod.gui.widget;
 import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.gui.RPRInteractableScreen;
 import com.hiword9.rprenames.util.Graphics;
-import com.hiword9.rprenames.api.core.renames_manager.RenamesProvider;
+import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenamesManager;
 import com.hiword9.rprenames.mod.util.RenamesSearchEngine;
 import com.hiword9.rprenames.mod.util.VisibilityHelper;
 import fuzs.easyanvils.common.util.FormattedStringUtil;
@@ -53,7 +53,7 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
     protected boolean open;
 
     protected RPRInteractableScreen screen;
-    protected RenamesProvider<?> renamesProvider;
+    protected UpdatableRenamesManager renamesProvider;
 
     protected EditBox nameField;
     protected GhostCraft ghostCraft;
@@ -98,7 +98,7 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
     public void init(
             int x, int y,
             @Nullable RPRInteractableScreen parentScreen,
-            RenamesProvider<?> renamesProvider,
+            UpdatableRenamesManager renamesProvider,
             EditBox nameField,
             GhostCraft ghostCraft
     ) {

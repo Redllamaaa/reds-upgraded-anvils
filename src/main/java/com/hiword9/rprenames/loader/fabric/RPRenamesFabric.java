@@ -1,7 +1,6 @@
 package com.hiword9.rprenames.loader.fabric;
 
 import com.hiword9.rprenames.mod.RPRenames;
-import com.hiword9.rprenames.mod.Settings;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -19,8 +18,6 @@ import static com.hiword9.rprenames.util.Util.config;
 public class RPRenamesFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        Settings.setConfigDir(FabricLoader.getInstance().getConfigDir());
-
         LOGGER.info("Initializing RPRenames Fabric");
 
         ClientCommandRegistrationCallback.EVENT.register(RPRenames::registerCommand);

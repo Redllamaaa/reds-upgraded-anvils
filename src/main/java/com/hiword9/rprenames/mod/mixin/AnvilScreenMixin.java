@@ -91,7 +91,7 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         rprWidget.init(
                 x - RPRWidget.WIDGET_WIDTH - 1, y,
                 rprInteractableScreen,
-                RPRenames.renamesProvider,
+                RPRenames.updatableRenamesManager,
                 name,
                 ghostCraft
         );

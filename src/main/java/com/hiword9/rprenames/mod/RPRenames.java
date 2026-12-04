@@ -1,7 +1,5 @@
 package com.hiword9.rprenames.mod;
 
-import com.hiword9.rprenames.api.core.rename.Rename;
-import com.hiword9.rprenames.api.ext.renames_manager.CompositeRenamesProvider;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.cem.CEMParser;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.CITParser;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.item_model.ItemModelParser;
@@ -16,8 +14,10 @@ import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.fabricmc.loader.api.FabricLoader;
+
 import java.io.File;
-import java.nio.file.Path;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public class RPRenames {
@@ -26,31 +26,21 @@ public class RPRenames {
 
     public static final Identifier RENAMES_RELOADER_ID = Identifier.fromNamespaceAndPath(MOD_ID, "renames_reloader");
 
-    public static final CompositeRenamesProvider<Rename> renamesProvider = new CompositeRenamesProvider<>();
-
     public static final UpdatableRenamesManager updatableRenamesManager = new UpdatableRenamesManager();
     public static final ItemModelParser itemModelParser = new ItemModelParser(updatableRenamesManager);
     public static final CITParser citParser = new CITParser(updatableRenamesManager);
     public static final CEMParser cemParser = new CEMParser(updatableRenamesManager);
 
 
-    public static Path getConfigPath() {
-        return Settings.getConfigDir().resolve(MOD_ID);
-    }
-
     public static File getModConfigFile() {
-        return new File(Settings.getConfigDir().toFile(), MOD_ID + ".json");
+        return FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json").toFile();
     }
 
     public static void onInit() {
 
         BuiltinRenameProperties.bootstrap();
 
-        renamesProvider.providers.add(updatableRenamesManager);
-
-        updatableRenamesManager.parsers().add(itemModelParser);
-        updatableRenamesManager.parsers().add(citParser);
-        updatableRenamesManager.parsers().add(cemParser);
+        updatableRenamesManager.parsers.addAll(List.of(itemModelParser, citParser, cemParser));
 
     }
 

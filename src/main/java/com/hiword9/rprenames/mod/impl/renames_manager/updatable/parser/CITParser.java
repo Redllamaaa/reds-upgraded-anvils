@@ -4,7 +4,7 @@ import com.hiword9.rprenames.api.ext.renames_manager.parser.Parser;
 import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.util.ParserHelper;
 import com.hiword9.rprenames.mod.util.PropertiesHelper;
-import com.hiword9.rprenames.api.core.renames_manager.RenamesManager;
+import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenamesManager;
 import com.hiword9.rprenames.api.core.rename.Rename;
 import com.hiword9.rprenames.mod.impl.rename.CITRename;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,9 +22,9 @@ import static com.hiword9.rprenames.util.Util.config;
 public class CITParser implements Parser {
     private static final List<String> ROOTS = List.of("mcpatcher", "optifine", "citresewn");
 
-    public RenamesManager<? super CITRename> renamesManager;
+    public UpdatableRenamesManager renamesManager;
 
-    public CITParser(RenamesManager<? super CITRename> renamesManager) {
+    public CITParser(UpdatableRenamesManager renamesManager) {
         this.renamesManager = renamesManager;
     }
 

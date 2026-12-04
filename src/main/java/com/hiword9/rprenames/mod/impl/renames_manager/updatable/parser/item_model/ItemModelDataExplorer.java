@@ -57,17 +57,6 @@ public class ItemModelDataExplorer {
         return map;
     }
 
-    public static List<ItemModelData> getListMerged(Map<Identifier, ClientItem> itemAssets) {
-        return ItemModelData.mergeAllPossible(getListUnmerged(itemAssets));
-    }
-
-    public static List<ItemModelData> getListUnmerged(Map<Identifier, ClientItem> itemAssets) {
-        return getMapUnmerged(itemAssets)
-                .values().stream()
-                .flatMap(Collection::stream)
-                .toList();
-    }
-
     private static void fillItemModelDataList(
             List<ItemModelData> itemModelDataList,
             List<ItemModelCondition> conditions,

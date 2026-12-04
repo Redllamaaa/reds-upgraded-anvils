@@ -1,59 +1,72 @@
 package com.hiword9.rprenames.mod.impl.renames_manager.updatable;
 
-import com.hiword9.rprenames.api.ext.renames_manager.parser.ParsersHolder;
 import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.item_group.RPRenamesItemGroup;
-import com.hiword9.rprenames.api.ext.renames_manager.RenamesManagerImpl;
 import com.hiword9.rprenames.api.core.rename.Rename;
 import com.hiword9.rprenames.api.ext.renames_manager.parser.Parser;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
 import static com.hiword9.rprenames.util.Util.*;
 
-public class UpdatableRenamesManager
-        extends RenamesManagerImpl<Rename>
-        implements ParsersHolder, PreparableReloadListener
-{
-    protected final ArrayList<Parser> parsers = new ArrayList<>();
+public class UpdatableRenamesManager implements PreparableReloadListener {
+    private final Map<Item, List<Rename>> renames = new HashMap<>();
+    public final List<Parser> parsers = new ArrayList<>();
+
+    public synchronized List<Rename> getAllRenames() {
+        return renames.values().stream().flatMap(Collection::stream).distinct().toList();
+    }
+
+    public synchronized List<Rename> getRenames(Item item) {
+        var l = renames.get(item);
+        return l == null ? List.of() : List.copyOf(l);
+    }
+
+    public boolean addRename(Rename rename) {
+        return addRename(rename.getItem(), rename);
+    }
+
+    public synchronized boolean addRename(Item item, Rename rename) {
+        return renames.computeIfAbsent(item, i -> new ArrayList<>()).add(rename);
+    }
+
+    public synchronized boolean removeRename(Item item, Rename rename) {
+        var l = renames.get(item);
+        return l != null && l.remove(rename);
+    }
+
+    public synchronized void clearRenames() {
+        renames.clear();
+    }
 
     public void updateRenames() {
         updateRenames(client().getResourceManager(), Profiler.get());
     }
 
-    public void updateRenames(ResourceManager resourceManager, ProfilerFiller profiler) {
+    public synchronized void updateRenames(ResourceManager resourceManager, ProfilerFiller profiler) {
         profiler.push(RPRenames.MOD_ID + ":reloading_renames");
 
         RPRenames.LOGGER.info("Started collecting resource pack renames");
         long startTime = System.currentTimeMillis();
 
         clearRenames();
-        ParsersHolder.super.parseAll(resourceManager, profiler);
+        for (Parser parser : parsers) parser.parse(resourceManager, profiler);
 
         RPRenamesItemGroup.update();
 
-        long finishTime = System.currentTimeMillis() - startTime;
-        String ms = String.valueOf(finishTime % 1000);
-        switch (ms.length()) {
-            case 1 -> ms = "00" + ms;
-            case 2 -> ms = "0" + ms;
-        }
         RPRenames.LOGGER.info(
-                "Finished collecting resource pack renames [{}.{}s] ({} in total)",
-                finishTime / 1000, ms, getAllRenames().size()
+                "Finished collecting resource pack renames [{}s] ({} in total)",
+                String.format(Locale.ROOT, "%.3f", (System.currentTimeMillis() - startTime) / 1000.0),
+                getAllRenames().size()
         );
 
         profiler.pop();
-    }
-
-    @Override
-    public List<Parser> parsers() {
-        return parsers;
     }
 
     @Override

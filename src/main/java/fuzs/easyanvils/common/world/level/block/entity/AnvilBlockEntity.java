@@ -1,7 +1,7 @@
 package fuzs.easyanvils.common.world.level.block.entity;
 
+import fuzs.easyanvils.common.world.inventory.ModAnvilMenu;
 import fuzs.easyanvils.common.init.ModRegistry;
-import fuzs.easyanvils.common.services.CommonAbstractions;
 import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
 import net.minecraft.core.BlockPos;
@@ -108,7 +108,7 @@ public class AnvilBlockEntity extends BaseContainerBlockEntity implements Worldl
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return CommonAbstractions.INSTANCE.createAnvilMenu(id,
+        return new ModAnvilMenu(id,
                 inventory,
                 this,
                 ContainerLevelAccess.create(this.level, this.worldPosition));

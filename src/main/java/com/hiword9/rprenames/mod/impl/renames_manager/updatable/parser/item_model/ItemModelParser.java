@@ -4,7 +4,7 @@ import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.impl.rename.ItemModelRename;
 import com.hiword9.rprenames.api.ext.renames_manager.parser.Parser;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.item_model.condition.ItemModelCondition;
-import com.hiword9.rprenames.api.core.renames_manager.RenamesManager;
+import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenamesManager;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.item_model.condition.SelectCondition;
 import com.hiword9.rprenames.mod.impl.renames_manager.updatable.parser.item_model.properties.RenamePropertiesResolver;
 import com.hiword9.rprenames.mod.util.ParserHelper;
@@ -32,9 +32,9 @@ import static com.hiword9.rprenames.util.Util.config;
 public class ItemModelParser implements Parser {
     private CompletableFuture<Map<Identifier, ClientItem>> itemAssets = CompletableFuture.completedFuture(Map.of());
 
-    public RenamesManager<? super ItemModelRename> renamesManager;
+    public UpdatableRenamesManager renamesManager;
 
-    public ItemModelParser(RenamesManager<? super ItemModelRename> renamesManager) {
+    public ItemModelParser(UpdatableRenamesManager renamesManager) {
         this.renamesManager = renamesManager;
     }
 

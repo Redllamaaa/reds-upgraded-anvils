@@ -17,13 +17,18 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 /**
  * A direct copy from the vanilla method to surpass any mixin or event modifications.
  */
-public abstract class VanillaAnvilMenu extends BuiltInAnvilMenu {
+public class VanillaAnvilMenu extends BuiltInAnvilMenu {
 
     public VanillaAnvilMenu(Inventory inventory, ContainerLevelAccess containerLevelAccess) {
         super(inventory, containerLevelAccess);
     }
 
-    protected final void createAnvilResult() {
+    @Override
+    public void createResult() {
+        this.createAnvilResult();
+    }
+
+    private void createAnvilResult() {
         ItemStack itemStack = this.inputSlots.getItem(0);
         this.onlyRenaming = false;
         this.cost.set(1);

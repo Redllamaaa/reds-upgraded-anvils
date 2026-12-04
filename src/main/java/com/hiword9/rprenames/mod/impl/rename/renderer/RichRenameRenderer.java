@@ -4,7 +4,6 @@ import com.hiword9.rprenames.api.core.rename.Rename;
 import com.hiword9.rprenames.api.core.rename.renderer.RenameRenderer;
 import com.hiword9.rprenames.api.core.rename.renderer.SimpleRenameRenderer;
 import com.hiword9.rprenames.api.ext.rename.renderer.PreviewTooltipPositioner;
-import com.hiword9.rprenames.api.ext.rename.renderer.NameSelectable;
 import com.hiword9.rprenames.api.ext.rename.renderer.Previewable;
 import com.hiword9.rprenames.util.Cycler;
 import com.hiword9.rprenames.util.Graphics;
@@ -32,7 +31,7 @@ import static com.hiword9.rprenames.util.Util.*;
 
 public class RichRenameRenderer<R extends Rename>
         extends SimpleRenameRenderer<R>
-        implements Previewable, NameSelectable
+        implements Previewable
 {
     protected RPRWidget rprWidget;
     
@@ -185,7 +184,6 @@ public class RichRenameRenderer<R extends Rename>
         return names.size() > 1;
     }
 
-    @Override
     public Component getSelectedName() {
         return names.current();
     }

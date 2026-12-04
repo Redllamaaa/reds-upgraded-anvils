@@ -4,10 +4,10 @@ import fuzs.easyanvils.common.EasyAnvils;
 import fuzs.easyanvils.common.config.RenameAndRepairCost;
 import fuzs.easyanvils.common.config.ServerConfig;
 import fuzs.easyanvils.common.init.ModRegistry;
-import fuzs.easyanvils.common.services.CommonAbstractions;
 import fuzs.easyanvils.common.util.FormattedStringUtil;
 import fuzs.easyanvils.common.world.inventory.state.AnvilMenuState;
 import fuzs.easyanvils.common.world.inventory.state.BuiltInAnvilMenu;
+import fuzs.easyanvils.common.world.inventory.state.VanillaAnvilMenu;
 import fuzs.easyanvils.common.world.level.block.entity.AnvilBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.QuickMoveRuleSet;
 import net.minecraft.core.BlockPos;
@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-public abstract class ModAnvilMenu extends AnvilMenu {
+public class ModAnvilMenu extends AnvilMenu {
     private final Container container;
     private final AnvilMenuState builtInAnvilState;
     private final AnvilMenuState vanillaAnvilState;
@@ -43,8 +43,7 @@ public abstract class ModAnvilMenu extends AnvilMenu {
         // never used since still valid is not called on clients, might as well be null
         this.container = new SimpleContainer();
         this.builtInAnvilState = new BuiltInAnvilMenu(inventory, ContainerLevelAccess.NULL);
-        this.vanillaAnvilState = CommonAbstractions.INSTANCE.createVanillaAnvilMenu(inventory,
-                ContainerLevelAccess.NULL);
+        this.vanillaAnvilState = new VanillaAnvilMenu(inventory, ContainerLevelAccess.NULL);
         this.createResult();
     }
 
@@ -53,7 +52,7 @@ public abstract class ModAnvilMenu extends AnvilMenu {
         // we just need this for checking if the block entity is still valid
         this.container = blockEntity;
         this.builtInAnvilState = new BuiltInAnvilMenu(inventory, containerLevelAccess);
-        this.vanillaAnvilState = CommonAbstractions.INSTANCE.createVanillaAnvilMenu(inventory, containerLevelAccess);
+        this.vanillaAnvilState = new VanillaAnvilMenu(inventory, containerLevelAccess);
         this.initializeSlots(blockEntity);
         this.createResult();
     }
@@ -91,7 +90,12 @@ public abstract class ModAnvilMenu extends AnvilMenu {
         return (player.getAbilities().instabuild || player.experienceLevel >= this.getCost()) && this.getCost() >= 0;
     }
 
-    protected final void createAnvilResult() {
+    @Override
+    public void createResult() {
+        this.createAnvilResult();
+    }
+
+    private void createAnvilResult() {
         // this is called during <init> when these aren't populated yet
         if (this.builtInAnvilState == null || this.vanillaAnvilState == null) {
             return;
@@ -107,13 +111,11 @@ public abstract class ModAnvilMenu extends AnvilMenu {
         this.builtInAnvilState.fillResultSlots();
         this.vanillaAnvilState.fillResultSlots();
         if (!AnvilMenuState.equals(this.builtInAnvilState, this.vanillaAnvilState)) {
-            this.createVanillaResult();
+            super.createResult();
         } else {
             this.createAnvilResult(primaryItemStack, secondaryItemStack, this.itemName);
         }
     }
-
-    protected abstract void createVanillaResult();
 
     private void createAnvilResult(ItemStack primaryItemStack, ItemStack secondaryItemStack, @Nullable String itemName) {
         this.onlyRenaming = false;

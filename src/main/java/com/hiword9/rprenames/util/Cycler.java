@@ -31,21 +31,6 @@ public class Cycler<T> {
         return moveTo(index - 1);
     }
 
-    public T first() {
-        return moveTo(0);
-    }
-
-    public T last() {
-        return moveTo(values.size() - 1);
-    }
-
-    public boolean select(T value) {
-        int i = values.indexOf(value);
-        if (i == -1) return false;
-        index = i;
-        return true;
-    }
-
     protected T moveTo(int index) {
         this.index = Math.floorMod(index, values.size());
         return current();

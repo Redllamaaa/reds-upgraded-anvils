@@ -85,16 +85,6 @@ public class FormattingGuideWidget extends AbstractWidget {
         return EasyAnvils.id("chat.formatting").toLanguageKey("gui", chatFormatting.name().toLowerCase(Locale.ROOT));
     }
 
-    public static String getChatFormattingName(ChatFormatting chatFormatting) {
-        StringJoiner stringJoiner = new StringJoiner(" ");
-        String[] strings = chatFormatting.name().toLowerCase(Locale.ROOT).split("_");
-        for (String string : strings) {
-            stringJoiner.add(Character.toUpperCase(string.charAt(0)) + string.substring(1));
-        }
-
-        return stringJoiner.toString();
-    }
-
     @Override
     public Component getMessage() {
         return this.isHoveredOrFocused() ? this.message : this.inactiveMessage;

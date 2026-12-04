@@ -88,7 +88,7 @@ public class RPRenamesCommand {
 
         Rename matchRename = null;
 
-        var renames = RPRenames.renamesProvider.getAllRenames();
+        var renames = RPRenames.updatableRenamesManager.getAllRenames();
         if (!renames.isEmpty()) {
             matchRename = getMatch(renames, itemStack);
         }
@@ -121,7 +121,7 @@ public class RPRenamesCommand {
     }
 
     public static int list(SharedSuggestionProvider source, Item item) {
-        var renames = RPRenames.renamesProvider.getRenames(item).stream()
+        var renames = RPRenames.updatableRenamesManager.getRenames(item).stream()
                 .filter(VisibilityHelper::shouldBeVisible).toList();
         if (!renames.isEmpty()) {
             sendFeedback(

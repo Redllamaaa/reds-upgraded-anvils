@@ -4,7 +4,7 @@ import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.util.PropertiesHelper;
 import com.hiword9.rprenames.api.core.rename.Rename;
 import com.hiword9.rprenames.mod.impl.rename.CEMRename;
-import com.hiword9.rprenames.api.core.renames_manager.RenamesManager;
+import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenamesManager;
 import com.hiword9.rprenames.api.ext.renames_manager.parser.Parser;
 import com.hiword9.rprenames.mod.util.ParserHelper;
 import net.minecraft.network.chat.Component;
@@ -28,9 +28,9 @@ public class CEMParser implements Parser {
 
     private final ArrayList<String> checked = new ArrayList<>();
 
-    public RenamesManager<Rename> renamesManager;
+    public UpdatableRenamesManager renamesManager;
 
-    public CEMParser(RenamesManager<Rename> renamesManager) {
+    public CEMParser(UpdatableRenamesManager renamesManager) {
         this.renamesManager = renamesManager;
     }
 

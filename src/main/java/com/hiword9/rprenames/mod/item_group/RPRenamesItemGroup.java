@@ -1,6 +1,6 @@
 package com.hiword9.rprenames.mod.item_group;
 
-import com.hiword9.rprenames.api.core.renames_manager.RenamesProvider;
+import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenamesManager;
 import com.hiword9.rprenames.api.core.rename.Rename;
 import com.hiword9.rprenames.mod.RPRenames;
 import com.hiword9.rprenames.mod.util.VisibilityHelper;
@@ -40,7 +40,7 @@ public class RPRenamesItemGroup {
         );
     }
 
-    public static void update() {
+    public static synchronized void update() {
         renamedItemStacks.clear();
         if (client().level == null) return;
         renamedItemStacks.addAll(getAllRenamedStacks(RPRenames.updatableRenamesManager, VisibilityHelper::shouldBeVisible));
@@ -56,7 +56,7 @@ public class RPRenamesItemGroup {
         return RPRenamesItemGroup.itemGroup == itemGroup;
     }
 
-    public static List<ItemStack> searchStacks(List<ItemStack> renamedItemStacks, String search) {
+    public static synchronized List<ItemStack> searchStacks(List<ItemStack> renamedItemStacks, String search) {
         ArrayList<ItemStack> list = new ArrayList<>();
 
         for (ItemStack stack : renamedItemStacks) {
@@ -75,11 +75,11 @@ public class RPRenamesItemGroup {
         return itemStack;
     }
 
-    public static List<ItemStack> getDisplayStacks(String search) {
+    public static synchronized List<ItemStack> getDisplayStacks(String search) {
         return search(search, renamedItemStacks);
     }
 
-    public static List<ItemStack> search(String search, List<ItemStack> itemList) {
+    public static synchronized List<ItemStack> search(String search, List<ItemStack> itemList) {
         ArrayList<ItemStack> list = new ArrayList<>();
 
         if (!search.isEmpty()) {
@@ -100,11 +100,7 @@ public class RPRenamesItemGroup {
         return list;
     }
 
-    public static List<ItemStack> getAllRenamedStacks(RenamesProvider<?> renamesManager) {
-        return getAllRenamedStacks(renamesManager, rename -> true);
-    }
-
-    public static List<ItemStack> getAllRenamedStacks(RenamesProvider<?> renamesManager, Predicate<Rename> filter) {
+    public static List<ItemStack> getAllRenamedStacks(UpdatableRenamesManager renamesManager, Predicate<Rename> filter) {
         var list = new ArrayList<ItemStack>();
         for (var r : renamesManager.getAllRenames()) {
             if (filter.test(r) && r instanceof ItemGroupComponent itemGroupComponent) {

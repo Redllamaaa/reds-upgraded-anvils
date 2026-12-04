@@ -74,10 +74,6 @@ public class CEMRename
         this.itemRename = itemRename;
     }
 
-    public Rename getItemRename() {
-        return itemRename;
-    }
-
     public String getOriginalNamePattern() {
         return namePattern;
     }
