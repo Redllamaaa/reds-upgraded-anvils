@@ -31,13 +31,15 @@ public class GhostCraft implements Renderable, GuiEventListener, Offsetable {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
         if (!doRender) return;
         extractSlots(graphics, mouseX, mouseY, delta);
     }
 
     private void extractSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        for (GhostSlot slot : slots) slot.extractRenderState(graphics, mouseX, mouseY, delta);
+        for (GhostSlot slot : slots) slot.extractRenderState(graphics);
     }
 
     @Override
@@ -116,7 +118,9 @@ public class GhostCraft implements Renderable, GuiEventListener, Offsetable {
         }
 
         @Override
-        public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
             if (content != null && !content.isEmpty()) {
                 Graphics.extractItemStack(graphics, content, getX() + 1, getY() + 1);
                 if (isMouseOver(mouseX, mouseY)) {

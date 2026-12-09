@@ -295,7 +295,9 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
 // Implementations
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
         if (!open) {
             searchField.setFocused(false);
             return;
@@ -347,7 +349,7 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
 
         RenameButton focusedButton = null;
         for (RenameButton renameButton : buttons) {
-            renameButton.extractRenderState(graphics, mouseX, mouseY, 0);
+            renameButton.extractRenderState(graphics);
             if (renameButton.isHovered()) focusedButton = renameButton;
         }
 
@@ -356,7 +358,7 @@ public class RPRWidget implements Renderable, GuiEventListener, OffsetableWidget
         }
 
         for (Renderable widget : widgets) {
-            widget.extractRenderState(graphics, mouseX, mouseY, 0);
+            widget.extractRenderState(graphics);
         }
 
         if (focusedButton != null) focusedButton.extractTooltip(graphics, mouseX, mouseY);

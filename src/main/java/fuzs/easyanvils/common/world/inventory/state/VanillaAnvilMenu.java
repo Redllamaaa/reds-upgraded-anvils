@@ -148,7 +148,7 @@ public class VanillaAnvilMenu extends BuiltInAnvilMenu {
                 itemStack2.remove(DataComponents.CUSTOM_NAME);
             }
 
-            int t = i <= 0 ? 0 : (int) Mth.clamp(l + i, 0L, 2147483647L);
+            int t = i <= 0 ? 0 : (int) Math.clamp(l + i, 0L, 2147483647L);
             this.cost.set(t);
             if (i <= 0) {
                 itemStack2 = ItemStack.EMPTY;

@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 import org.jetbrains.annotations.Nullable;
@@ -103,10 +104,10 @@ public class CEMRename
     @Override
     public boolean matchesStack(ItemStack stack) {
         if (itemRename != null && itemRename.matchesStack(stack)) return true;
-        if (stack.getItem() instanceof SpawnEggItem spawnEggItem && client().level != null) {
+        if (stack.getItem() instanceof SpawnEggItem && client().level != null) {
             var registries = client().level.registryAccess();
 
-            var entityType = spawnEggItem.getType(stack);
+            var entityType = TypedEntityData.getType(stack);
             var name = stack.getCustomName();
 
             var entityData = stack.get(DataComponents.ENTITY_DATA);

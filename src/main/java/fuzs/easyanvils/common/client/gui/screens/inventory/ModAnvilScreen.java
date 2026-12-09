@@ -50,7 +50,7 @@ public class ModAnvilScreen extends AnvilScreen {
         this.addRenderableWidget(this.name);
         this.name.setEditable(this.menu.getSlot(0).hasItem());
         if (EasyAnvils.CONFIG.get(ServerConfig.class).miscellaneous.renamingSupportsFormatting) {
-            this.addRenderableOnly(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
+            this.addRenderableWidget(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
                     this.topPos + this.titleLabelY,
                     this.font));
         }
@@ -82,7 +82,7 @@ public class ModAnvilScreen extends AnvilScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         // Copied from the AbstractContainerScreen super method.
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0XFF404040, false);
         guiGraphics.text(this.font,

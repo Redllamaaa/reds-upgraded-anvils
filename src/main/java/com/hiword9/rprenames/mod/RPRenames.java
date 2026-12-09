@@ -8,7 +8,7 @@ import com.hiword9.rprenames.mod.impl.renames_manager.updatable.UpdatableRenames
 import com.hiword9.rprenames.mod.item_group.RPRenamesItemGroup;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
@@ -48,9 +48,8 @@ public class RPRenames {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    @SuppressWarnings("unchecked")
-    public static <T extends SharedSuggestionProvider> void registerCommand(CommandDispatcher<T> dispatcher, CommandBuildContext registryAccess) {
-        RPRenamesCommand.register((CommandDispatcher<SharedSuggestionProvider>) dispatcher, registryAccess);
+    public static void registerCommand(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
+        RPRenamesCommand.register(dispatcher, registryAccess);
     }
 
     public static void registerItemGroup(BiConsumer<Identifier, CreativeModeTab> registry) {

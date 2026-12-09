@@ -36,7 +36,9 @@ public class RandomButton extends AbstractWidget implements OffsetableWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
         if (!active) return;
         int u = 0;
         int v = V_OFFSET * side;

@@ -16,20 +16,11 @@ import fuzs.puzzleslib.common.api.event.v1.RegistryEntryAddedCallback;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerInteractEvents;
 import fuzs.puzzleslib.common.api.event.v1.server.ServerResourcesLoadCallback;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,35 +58,6 @@ public class EasyAnvils implements ModConstructor {
                 BlockConversionHandler.onServerResourcesLoad(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG,
                         BLOCK_PREDICATE)::accept);
         PlayerInteractEvents.USE_BLOCK.register(ItemInteractionHandler::onUseBlock);
-    }
-
-    @Override
-    public void onCommonSetup() {
-        DispenserBlock.registerBehavior(Items.IRON_BLOCK, new OptionalDispenseItemBehavior() {
-            @Override
-            public ItemStack execute(BlockSource source, ItemStack itemStack) {
-                if (!EasyAnvils.CONFIG.get(ServerConfig.class).miscellaneous.anvilRepairing) {
-                    return super.execute(source, itemStack);
-                } else {
-                    Direction direction = source.state().getValue(DispenserBlock.FACING);
-                    BlockPos blockPos = source.pos().relative(direction);
-                    Level levelled = source.level();
-                    BlockState blockState = levelled.getBlockState(blockPos);
-                    this.setSuccess(true);
-                    if (blockState.is(BlockTags.ANVIL)) {
-                        if (ItemInteractionHandler.tryRepairAnvil(levelled, blockPos, blockState)) {
-                            itemStack.shrink(1);
-                        } else {
-                            this.setSuccess(false);
-                        }
-
-                        return itemStack;
-                    } else {
-                        return super.execute(source, itemStack);
-                    }
-                }
-            }
-        });
     }
 
     @Override

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
@@ -62,7 +62,7 @@ public class Graphics {
             int textureWidth, int textureHeight
     ) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 x, y, u, v,
                 width, height,
@@ -161,7 +161,7 @@ public class Graphics {
             int x, int y,
             ClientTooltipPositioner positioner
     ) {
-        graphics.tooltip(font, components, x, y, positioner, null, true);
+        graphics.tooltip(font, components, x, y, positioner, null, 0);
     }
 
     public static <H extends AbstractContainerMenu, S extends AbstractContainerScreen<H> & RPRInteractableScreen> void extractAvailableSlotsHighlighting(

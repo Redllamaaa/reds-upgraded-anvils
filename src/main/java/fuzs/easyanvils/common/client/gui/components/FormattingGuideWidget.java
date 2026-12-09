@@ -71,7 +71,7 @@ public class FormattingGuideWidget extends AbstractWidget {
 
     private static FormattedCharSequence getVisualOrder(FormattedText formattedText) {
         return (FormattedCharSink formattedCharSink) -> {
-            return formattedText.visit((Style style, String string) -> {
+            return formattedText.visitUnbounded((Style style, String string) -> {
                 // This is the same iterate method we use for styling anvil & name tag edit box contents which will keep formatting codes intact.
                 // It will apply them to ensuing characters, though, which is not an issue here.
                 // As all components containing formatting codes consist of two characters representing the formatting code.
@@ -87,7 +87,7 @@ public class FormattingGuideWidget extends AbstractWidget {
 
     @Override
     public Component getMessage() {
-        return this.isHoveredOrFocused() ? this.message : this.inactiveMessage;
+        return (this.isHovered() || this.isFocused()) ? this.message : this.inactiveMessage;
     }
 
     @Override
@@ -97,7 +97,7 @@ public class FormattingGuideWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         Component component = this.getMessage();
         int posX = this.getX() + (this.getWidth() - this.font.width(component)) / 2;
         int posY = this.getY() + (this.getHeight() - 9) / 2;

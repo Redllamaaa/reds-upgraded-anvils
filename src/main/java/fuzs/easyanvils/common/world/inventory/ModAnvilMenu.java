@@ -292,7 +292,7 @@ public class ModAnvilMenu extends AnvilMenu {
                     newCost = baseRepairCost + allOperationsCost;
                 }
 
-                this.setCost(Mth.clamp(newCost, 0, 2147483647));
+                this.setCost(Math.clamp(newCost, 0, 2147483647));
             }
 
             if (hasRenamedItem && allOperationsCost == renameOperationCost) {

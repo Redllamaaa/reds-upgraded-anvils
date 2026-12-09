@@ -308,14 +308,16 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float delta = graphics.partialTicks();
+        super.extractContents(graphics);
 
         if (shouldNotModify()) return;
         if (minecraft == null) return;
 
         for (var drawable : widgets) {
-            drawable.extractRenderState(graphics, mouseX, mouseY, a);
+            drawable.extractRenderState(graphics);
         }
     }
 

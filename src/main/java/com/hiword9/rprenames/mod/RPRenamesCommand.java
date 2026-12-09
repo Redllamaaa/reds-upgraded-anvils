@@ -14,7 +14,7 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -37,13 +37,13 @@ import java.util.regex.Pattern;
 import static com.hiword9.rprenames.util.Util.*;
 
 public class RPRenamesCommand {
-    public static void register(CommandDispatcher<SharedSuggestionProvider> dispatcher, CommandBuildContext commandRegistryAccess) {
+    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext commandRegistryAccess) {
         dispatcher.register(literal(RPRenames.MOD_ID)
                 .then(literal("info")
                         .executes(context -> info(context.getSource())))
                 .then(literal("list")
                         .executes(context -> list(context.getSource()))
-                        .then(argument("item", ItemArgument.item(commandRegistryAccess))
+                        .then(argument("item", ItemArgument.item())
                                 .executes(context -> list(context.getSource(), ItemArgument.getItem(context, "item").item().value()))))
                 .then(literal("solveRegex")
                         .then(argument("regex", StringArgumentType.greedyString())
@@ -52,7 +52,7 @@ public class RPRenamesCommand {
                         .executes(context -> disableHints(context.getSource()))));
     }
 
-    private static int disableHints(SharedSuggestionProvider source) {
+    private static int disableHints(FabricClientCommandSource source) {
         config().disableTooltipHints = !config().disableTooltipHints;
         config().write();
         if (config().disableTooltipHints) {
@@ -76,7 +76,7 @@ public class RPRenamesCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    public static int info(SharedSuggestionProvider source) {
+    public static int info(FabricClientCommandSource source) {
         ItemStack itemStack = player().getItemInHand(InteractionHand.MAIN_HAND);
         if (itemStack.isEmpty()) {
             sendFeedback(
@@ -110,17 +110,17 @@ public class RPRenamesCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static void print(List<Component> lines, SharedSuggestionProvider source) {
+    private static void print(List<Component> lines, FabricClientCommandSource source) {
         for (Component text : lines) {
             sendFeedback(text);
         }
     }
 
-    public static int list(SharedSuggestionProvider source) {
+    public static int list(FabricClientCommandSource source) {
         return list(source, player().getItemInHand(InteractionHand.MAIN_HAND).getItem());
     }
 
-    public static int list(SharedSuggestionProvider source, Item item) {
+    public static int list(FabricClientCommandSource source, Item item) {
         var renames = RPRenames.updatableRenamesManager.getRenames(item).stream()
                 .filter(VisibilityHelper::shouldBeVisible).toList();
         if (!renames.isEmpty()) {
@@ -143,7 +143,7 @@ public class RPRenamesCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int solveRegex(SharedSuggestionProvider source, String regex) {
+    private static int solveRegex(FabricClientCommandSource source, String regex) {
         String result = PropertiesHelper.solveRegex(PropertiesHelper.parseEscapes(regex));
         Pattern pattern = Pattern.compile(regex);
         if (pattern.matcher(result).matches()) {
@@ -175,7 +175,7 @@ public class RPRenamesCommand {
         return null;
     }
 
-    private static void printRenameList(List<Rename> renames, SharedSuggestionProvider source) {
+    private static void printRenameList(List<Rename> renames, FabricClientCommandSource source) {
         RPRenames.LOGGER.warn("Generating give commands with components, this may crash!");
         RPRenames.LOGGER.warn("If it is, please report the accident to https://github.com/HiWord9/RPRenames/issues");
         for (Rename r : renames) {
@@ -209,7 +209,7 @@ public class RPRenamesCommand {
     }
 
     @SuppressWarnings("unchecked") // I am not quiet sure that this will not crash, but let's try as beta
-    private static <T> String getComponentsCommandArgument(SharedSuggestionProvider source, ItemStack stack) {
+    private static <T> String getComponentsCommandArgument(FabricClientCommandSource source, ItemStack stack) {
         if (!(stack.getComponents() instanceof PatchedDataComponentMap)) return "";
 
         DataComponentPatch changes = ((PatchedDataComponentMap) stack.getComponents()).asPatch();
@@ -224,7 +224,7 @@ public class RPRenamesCommand {
 
             Identifier id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(componentType);
             T data = (T) component.value();
-            DynamicOps<Tag> nbtOps = source.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+            DynamicOps<Tag> nbtOps = source.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
             Optional<Tag> optionalDataResult = componentType.codecOrThrow().encodeStart(nbtOps, data).result();
 
             if (optionalDataResult.isEmpty()) continue;
@@ -251,11 +251,11 @@ public class RPRenamesCommand {
         sendFeedback(Component.empty().append(message).withStyle(ChatFormatting.RED));
     }
 
-    private static LiteralArgumentBuilder<SharedSuggestionProvider> literal(String name) {
+    private static LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
         return LiteralArgumentBuilder.literal(name);
     }
 
-    private static <T> RequiredArgumentBuilder<SharedSuggestionProvider, T> argument(String name, ArgumentType<T> type) {
+    private static <T> RequiredArgumentBuilder<FabricClientCommandSource, T> argument(String name, ArgumentType<T> type) {
         return RequiredArgumentBuilder.argument(name, type);
     }
 }
