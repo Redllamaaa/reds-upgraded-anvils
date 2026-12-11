@@ -7,7 +7,17 @@ group = providers.gradleProperty("mod.group").get()
 base.archivesName = providers.gradleProperty("mod.id").get()
 
 repositories {
-    mavenLocal() // local Puzzles Lib 26.4 fork until upstream publishes
+    // Puzzles Lib 26.4 fork build from GitHub releases, until upstream publishes 26.4.
+    // The Fabric jar bundles Common, so a single artifact is enough.
+    exclusiveContent {
+        forRepository {
+            ivy("https://github.com/Redllamaaa/puzzles-lib/releases/download") {
+                patternLayout { artifact("v[revision]-26.4.x/puzzleslib-v[revision]-mc26.4.x+fabric.jar") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup("fuzs.puzzleslib") }
+    }
     maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
     maven("https://api.modrinth.com/maven")
     maven("https://maven.terraformersmc.com/releases/")
