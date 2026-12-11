@@ -31,7 +31,7 @@ public class WidthLimitedCharSink implements FormattedCharSink {
             return true;
         }
 
-        this.maxWidth -= this.splitter.stringWidth(FormattedCharSequence.forward(Character.toString(codePoint), style));
+        this.maxWidth -= FormattedStringSplitter.codePointWidth(this.splitter, codePoint, style);
 
         if (this.maxWidth >= 0.0F) {
             this.position = position + Character.charCount(codePoint);

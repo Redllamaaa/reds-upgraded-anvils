@@ -32,6 +32,9 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
     implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
     implementation("fuzs.puzzleslib:puzzleslib-fabric:${providers.gradleProperty("puzzleslib_version").get()}")
+    // Puzzles Lib's Ivy artifact carries no POM, so its required runtime mod is declared here.
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.4.1")
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:26.4.1")
     compileOnly("maven.modrinth:yacl:${providers.gradleProperty("yacl_version").get()}")
     compileOnly("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
     compileOnly("com.hiword9:mim:${providers.gradleProperty("mim_version").get()}")

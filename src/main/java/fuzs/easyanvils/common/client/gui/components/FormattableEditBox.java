@@ -47,6 +47,9 @@ public class FormattableEditBox extends EditBox {
                             list.add((FormattedCharSink formattedCharSink) -> formattedCharSink.accept(position,
                                     style,
                                     codePoint));
+                            if (FormattedStringSplitter.needsPadding(codePoint)) {
+                                list.add(FormattedCharSequence.codepoint(' ', style));
+                            }
                         }
 
                         return true;

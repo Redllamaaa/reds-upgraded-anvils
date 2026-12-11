@@ -31,8 +31,7 @@ public class WidthClosestCharSink implements FormattedCharSink {
             return true;
         }
 
-        float characterWidth = this.splitter.stringWidth(FormattedCharSequence.forward(Character.toString(codePoint),
-                style));
+        float characterWidth = FormattedStringSplitter.codePointWidth(this.splitter, codePoint, style);
         this.maxWidth -= characterWidth;
 
         if (this.maxWidth >= -characterWidth / 2.0F) {

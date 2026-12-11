@@ -39,6 +39,20 @@ public class FormattedStringSplitter {
     }
 
     /**
+     * Width of a single code point. Supplementary characters (emoji) get one extra space of padding, matching
+     * {@link #needsPadding(int)} in the edit box, as their glyphs are drawn wider than their advance in 26.4 and would
+     * otherwise overlap whatever follows (formatting codes, the cursor).
+     */
+    public static float codePointWidth(StringSplitter splitter, int codePoint, Style style) {
+        float width = splitter.stringWidth(FormattedCharSequence.codepoint(codePoint, style));
+        return needsPadding(codePoint) ? width + splitter.stringWidth(FormattedCharSequence.codepoint(' ', style)) : width;
+    }
+
+    public static boolean needsPadding(int codePoint) {
+        return Character.isSupplementaryCodePoint(codePoint);
+    }
+
+    /**
      * @see StringSplitter#stringWidth(String)
      */
     public static float stringWidth(StringSplitter splitter, String content, int start, int end) {
@@ -48,7 +62,7 @@ public class FormattedStringSplitter {
         FormattedStringDecomposer.iterateFormatted(content, FormattedStringUtil.EMPTY, sink);
         sink.iterateForwards((int position, Style style, int codePoint) -> {
             if (position >= start && position < end) {
-                width.add(splitter.stringWidth(FormattedCharSequence.forward(Character.toString(codePoint), style)));
+                width.add(codePointWidth(splitter, codePoint, style));
             }
 
             return position < end;
