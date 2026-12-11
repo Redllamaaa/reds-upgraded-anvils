@@ -283,6 +283,8 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         var screen = (AnvilScreen) (Object) this;
         screen.leftPos += x;
         screen.topPos += y;
+        // Slots are widgets with absolute positions as of 26.4, so rebuild them for the new leftPos/topPos.
+        updateSlotWidgets();
 
         OffsetableWidget.offset(name, x, y);
         offsetWidgets(x, y);
