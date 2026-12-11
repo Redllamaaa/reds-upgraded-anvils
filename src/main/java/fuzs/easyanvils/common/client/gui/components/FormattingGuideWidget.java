@@ -10,8 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.*;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
@@ -41,17 +40,14 @@ public class FormattingGuideWidget extends AbstractWidget {
         this.active = true;
         this.setMessage(message);
         TooltipBuilder tooltipBuilder = TooltipBuilder.create()
-                .setExtraSpaceAfterFirstLine(false)
-                .setTooltipPositionerFactory((ClientTooltipPositioner clientTooltipPositioner, AbstractWidget abstractWidget) -> {
-                    if (clientTooltipPositioner instanceof BelowOrAboveWidgetTooltipPositioner) {
-                        return new LargeTooltipPositioner(abstractWidget.getRectangle());
-                    } else {
-                        return new LargeTooltipPositioner(null);
-                    }
+                .extraSpaceAfterTitle(false)
+                .positioner((ScreenRectangle screenRectangle, boolean isKeyboard, boolean besideCursor) -> {
+                    return new LargeTooltipPositioner(isKeyboard ? screenRectangle : null);
                 })
-                .setTooltipLineProcessor((List<? extends FormattedText> tooltipLines) -> {
+                .lineProcessor((List<Component> tooltipLines) -> {
                     return tooltipLines.stream().map(FormattingGuideWidget::getVisualOrder).toList();
                 });
+        List<Component> lines = new ArrayList<>();
         for (ChatFormatting chatFormatting : ChatFormatting.values()) {
             String translationKey = getChatFormattingKey(chatFormatting);
             Component component;
@@ -61,12 +57,12 @@ public class FormattingGuideWidget extends AbstractWidget {
                 component = Component.translatable(translationKey);
             }
 
-            tooltipBuilder.addLines(Component.translatable(CHAT_FORMATTING_FORMAT_KEY,
+            lines.add(Component.translatable(CHAT_FORMATTING_FORMAT_KEY,
                     chatFormatting.toString(),
                     component));
         }
 
-        tooltipBuilder.build(this);
+        tooltipBuilder.messages(lines).build(this);
     }
 
     private static FormattedCharSequence getVisualOrder(FormattedText formattedText) {

@@ -55,7 +55,7 @@ public class EasyAnvils implements ModConstructor {
                 SoundEvents.ANVIL_USE,
                 () -> CONFIG.get(ServerConfig.class).convertVanillaAnvilWhenInteracting));
         ServerResourcesLoadCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onServerResourcesLoad(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG,
+                BlockConversionHandler.onClientTagsUpdated(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG,
                         BLOCK_PREDICATE)::accept);
         PlayerInteractEvents.USE_BLOCK.register(ItemInteractionHandler::onUseBlock);
     }

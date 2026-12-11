@@ -6,9 +6,8 @@ import fuzs.easyanvils.common.client.renderer.blockentity.AnvilRenderer;
 import fuzs.easyanvils.common.handler.BlockConversionHandler;
 import fuzs.easyanvils.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.init.v1.registry.ClientRegistryManager;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
@@ -26,6 +25,9 @@ public class EasyAnvilsClient implements ClientModConstructor {
     @Override
     public void onConstructMod() {
         registerEventHandlers();
+        ClientRegistryManager registries = ClientRegistryManager.from(EasyAnvils.MOD_ID);
+        registries.registerMenuScreen(ModRegistry.ANVIL_MENU_TYPE, ModAnvilScreen::new);
+        registries.registerBlockEntityRenderer(ModRegistry.ANVIL_BLOCK_ENTITY_TYPE, AnvilRenderer::new);
     }
 
     private static void registerEventHandlers() {
@@ -54,15 +56,5 @@ public class EasyAnvilsClient implements ClientModConstructor {
                         }
                     });
         });
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.ANVIL_MENU_TYPE.value(), ModAnvilScreen::new);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.ANVIL_BLOCK_ENTITY_TYPE.value(), AnvilRenderer::new);
     }
 }

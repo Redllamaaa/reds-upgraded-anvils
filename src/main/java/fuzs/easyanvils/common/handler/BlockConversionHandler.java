@@ -106,12 +106,6 @@ public class BlockConversionHandler {
         };
     }
 
-    public static BiConsumer<ReloadableServerResources, RegistryAccess> onServerResourcesLoad(TagKey<Block> unalteredBlocks, Predicate<Block> filter) {
-        return (ReloadableServerResources serverResources, RegistryAccess registries) -> {
-            onTagsUpdated(unalteredBlocks, filter);
-        };
-    }
-
     private static void onTagsUpdated(TagKey<Block> unalteredBlocks, Predicate<Block> filter) {
         for (Map.Entry<ResourceKey<Item>, Item> entry : BuiltInRegistries.ITEM.entrySet()) {
             if (entry.getValue() instanceof BlockItem blockItem) {

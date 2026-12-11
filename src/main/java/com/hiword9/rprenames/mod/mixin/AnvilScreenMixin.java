@@ -143,27 +143,17 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         if (rprWidget.isOpen()) updateMenuShift();
     }
 
-    @Inject(at = @At(value = "HEAD"), method = "keyPressed")
-    public void onKeyPressedHead(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
-        if (shouldNotModify()) return;
+    // AnvilScreen no longer overrides keyPressed as of 26.4, so override it here.
+    @Override
+    public boolean keyPressed(KeyEvent input) {
+        if (shouldNotModify() || input.isEscape()) return super.keyPressed(input);
         afterPutInAnvilFirst = false;
         afterPutInAnvilSecond = false;
-    }
 
-    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;canConsumeInput()Z"), method = "keyPressed")
-    private boolean onKeyPressedNameFieldIsActive(EditBox instance, Operation<Boolean> original, KeyEvent input) {
-        if (shouldNotModify()) return original.call(instance);
-
-        var widgetAccepted = false;
         for (var w : widgets) if (w instanceof GuiEventListener element) {
-            if (element.keyPressed(input)) {
-                widgetAccepted = true;
-                break;
-            }
+            if (element.keyPressed(input)) return true;
         }
-        return widgetAccepted
-                || rprWidget.searchField.canConsumeInput()
-                || original.call(instance);
+        return rprWidget.searchField.canConsumeInput() || super.keyPressed(input);
     }
 
     @Override

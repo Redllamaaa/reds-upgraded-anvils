@@ -7,6 +7,7 @@ group = providers.gradleProperty("mod.group").get()
 base.archivesName = providers.gradleProperty("mod.id").get()
 
 repositories {
+    mavenLocal() // local Puzzles Lib 26.4 fork until upstream publishes
     maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
     maven("https://api.modrinth.com/maven")
     maven("https://maven.terraformersmc.com/releases/")
