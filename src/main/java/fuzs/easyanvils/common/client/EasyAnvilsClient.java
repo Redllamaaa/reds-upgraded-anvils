@@ -6,7 +6,7 @@ import fuzs.easyanvils.common.client.renderer.blockentity.AnvilRenderer;
 import fuzs.easyanvils.common.handler.BlockConversionHandler;
 import fuzs.easyanvils.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.init.v1.registry.ClientRegistryManager;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;

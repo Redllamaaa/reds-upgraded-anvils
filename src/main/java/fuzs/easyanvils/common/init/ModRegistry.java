@@ -3,7 +3,7 @@ package fuzs.easyanvils.common.init;
 import fuzs.easyanvils.common.EasyAnvils;
 import fuzs.easyanvils.common.world.inventory.ModAnvilMenu;
 import fuzs.easyanvils.common.world.level.block.entity.AnvilBlockEntity;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.TagKey;

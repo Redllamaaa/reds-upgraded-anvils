@@ -4,7 +4,7 @@ import com.google.common.collect.Sets;
 import fuzs.easyanvils.common.EasyAnvils;
 import fuzs.easyanvils.common.client.gui.screens.inventory.tooltip.LargeTooltipPositioner;
 import fuzs.easyanvils.common.util.FormattedStringDecomposer;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
